@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { DeviceSetupProvider } from "@/contexts/DeviceSetupContext";
 
 export const metadata: Metadata = {
   title: "InterviewAI | Practice for Top Roles",
@@ -28,9 +29,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased min-h-screen bg-slate-50 flex flex-col">
-        <Header />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <DeviceSetupProvider>
+          <Header />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </DeviceSetupProvider>
       </body>
     </html>
   );

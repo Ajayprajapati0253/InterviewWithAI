@@ -31,6 +31,45 @@ npm start
 - `GET /api/health` - Health check (status, uptime)
 - `GET /api/health/db` - Database connection status
 
+### Interview (REST)
+
+**POST /api/interview/process**
+
+Process a transcribed answer and get the next question.
+
+Request body:
+
+```json
+{
+  "company": "TCS",
+  "role": "Software Engineer",
+  "difficulty": "intermediate",
+  "language": "english",
+  "questionIndex": 0,
+  "question": "Tell me about yourself.",
+  "answer": "Transcribed user answer text.",
+  "previousQA": [{ "question": "...", "answer": "..." }]
+}
+```
+
+Response:
+
+```json
+{
+  "nextQuestion": "Next interview question text",
+  "completed": false,
+  "questionIndex": 1,
+  "totalQuestions": 5,
+  "evaluation": {
+    "score": 8,
+    "feedback": "Constructive feedback for candidate",
+    "internalNotes": "Internal notes (optional, can be hidden from user)"
+  }
+}
+```
+
+When `completed` is true, the interview is finished; `nextQuestion` may be empty. The `evaluation` field is for internal use (e.g. logging); the frontend can ignore it if not needed in the UI.
+
 ## Socket.IO Events
 
 **Client → Server**
